@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Copywriting IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .glass-effect { 
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .animate-pulse-slow { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-white mb-4">🚀 Generador de Copywriting IA</h1>
+            <p class="text-xl text-white/80">Crea mensajes perfectos para tus campañas con inteligencia artificial</p>
+        </div>
+
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8">
+            <!-- Formulario -->
+            <div class="glass-effect rounded-2xl p-8">
+                <h2 class="text-2xl font-semibold text-white mb-6">📝 Configuración de Campaña</h2>
+                
+                <form id="copywritingForm" class="space-y-6">
+                    <!-- Idea Base -->
+                    <div>
+                        <label class="block text-white font-medium mb-2">💡 Tu idea de campaña</label>
+                        <textarea 
+                            id="baseIdea" 
+                            placeholder="Describe tu producto, servicio o idea principal..."
+                            class="w-full p-4 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 resize-none"
+                            rows="3"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- Medio de Envío -->
+                    <div>
+                        <label class="block text-white font-medium mb-2">📱 Medio de envío</label>
+                        <select id="medium" class="w-full p-4 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-white/30">
+                            <option value="">Selecciona el medio</option>
+                            <option value="email">📧 Email Marketing</option>
+                            <option value="social">📱 Redes Sociales</option>
+                            <option value="whatsapp">💬 WhatsApp</option>
+                            <option value="sms">📲 SMS</option>
+                            <option value="web">🌐 Página Web</option>
+                            <option value="ads">🎯 Publicidad Digital</option>
+                            <option value="print">📰 Material Impreso</option>
+                        </select>
+                    </div>
+
+                    <!-- Tipo de Cliente -->
+                    <div>
+                        <label class="block text-white font-medium mb-2">👥 Público objetivo inmobiliario</label>
+                        <select id="audience" class="w-full p-4 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-white/30">
+                            <option value="">Selecciona tu audiencia</option>
+                            <option value="first-buyers">🏠 Compradores Primerizos</option>
+                            <option value="investors">💰 Inversionistas</option>
+                            <option value="families">👨‍👩‍👧‍👦 Familias Jóvenes</option>
+                            <option value="professionals">💼 Profesionales</option>
+                            <option value="seniors">👴 Adultos Mayores</option>
+                            <option value="millennials">🎯 Millennials (25-40)</option>
+                            <option value="couples">💑 Parejas</option>
+                            <option value="relocating">📦 Personas Reubicándose</option>
+                        </select>
+                    </div>
+
+                    <!-- Tono -->
+                    <div>
+                        <label class="block text-white font-medium mb-2">🎭 Tono del mensaje</label>
+                        <select id="tone" class="w-full p-4 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-white/30">
+                            <option value="">Selecciona el tono</option>
+                            <option value="professional-empathetic">💼 Profesional y Empático</option>
+                            <option value="trustworthy">🤝 Confiable y Experto</option>
+                            <option value="emotional-storytelling">❤️ Emocional con Historia</option>
+                            <option value="educational">🎓 Educativo y Guía</option>
+                            <option value="luxury">✨ Exclusivo/Premium</option>
+                            <option value="urgent-scarcity">⚡ Urgente (Escasez)</option>
+                            <option value="family-focused">👨‍👩‍👧‍👦 Enfocado en Familia</option>
+                            <option value="security-focused">🛡️ Enfocado en Seguridad</option>
+                        </select>
+                    </div>
+
+                    <!-- Objetivo -->
+                    <div>
+                        <label class="block text-white font-medium mb-2">🎯 Etapa del funnel inmobiliario</label>
+                        <select id="objective" class="w-full p-4 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-white/30">
+                            <option value="">¿En qué etapa está tu cliente?</option>
+                            <option value="tofu">🌟 TOFU - Crear Conciencia (Educación)</option>
+                            <option value="mofu">🤔 MOFU - Consideración (Testimonios)</option>
+                            <option value="bofu">🎯 BOFU - Decisión (Cierre de Venta)</option>
+                            <option value="schedule-visit">🏠 Agendar Visita</option>
+                            <option value="schedule-consultation">📞 Agendar Asesoría</option>
+                            <option value="lead-capture">📈 Captar Leads Calificados</option>
+                            <option value="trust-building">🤝 Construir Confianza</option>
+                        </select>
+                    </div>
+
+                    <!-- Contexto Específico -->
+                    <div>
+                        <label class="block text-white font-medium mb-2">🏢 Contexto del servicio/propiedad</label>
+                        <textarea 
+                            id="context" 
+                            placeholder="Ej: Apartamentos en zona norte, asesoría completa, trámites incluidos, financiación disponible..."
+                            class="w-full p-4 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 resize-none"
+                            rows="2"
+                        ></textarea>
+                    </div>
+
+                    <!-- Problema que Resuelve -->
+                    <div>
+                        <label class="block text-white font-medium mb-2">⚠️ Problema que resuelves</label>
+                        <select id="problem" class="w-full p-4 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-white/30">
+                            <option value="">¿Qué problema principal resuelves?</option>
+                            <option value="complex-process">📋 Trámites Complejos</option>
+                            <option value="lack-time">⏰ Falta de Tiempo</option>
+                            <option value="no-experience">🤷 Falta de Experiencia</option>
+                            <option value="financing-issues">💳 Problemas de Financiación</option>
+                            <option value="location-uncertainty">📍 Incertidumbre de Ubicación</option>
+                            <option value="investment-risk">📊 Riesgo de Inversión</option>
+                            <option value="legal-concerns">⚖️ Preocupaciones Legales</option>
+                        </select>
+                    </div>
+
+                    <!-- Longitud -->
+                    <div>
+                        <label class="block text-white font-medium mb-2">📏 Longitud del mensaje</label>
+                        <select id="length" class="w-full p-4 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-white/30">
+                            <option value="short">⚡ Corto (1-2 líneas)</option>
+                            <option value="medium">📝 Medio (párrafo)</option>
+                            <option value="long">📄 Largo (múltiples párrafos)</option>
+                        </select>
+                    </div>
+
+                    <!-- Botón Generar -->
+                    <button 
+                        type="submit" 
+                        class="w-full bg-gradient-to-r from-pink-500 to-violet-500 text-white font-semibold py-4 px-6 rounded-lg hover:from-pink-600 hover:to-violet-600 transform hover:scale-105 transition-all duration-200 shadow-lg"
+                    >
+                        ✨ Generar Copywriting Perfecto
+                    </button>
+                </form>
+            </div>
+
+            <!-- Resultado -->
+            <div class="glass-effect rounded-2xl p-8">
+                <h2 class="text-2xl font-semibold text-white mb-6">🎯 Tu Mensaje Generado</h2>
+                
+                <div id="resultContainer" class="hidden">
+                    <div class="bg-white/10 rounded-lg p-6 mb-6">
+                        <h3 class="text-lg font-semibold text-white mb-3">📋 Resumen de Configuración</h3>
+                        <div id="configSummary" class="text-white/80 text-sm space-y-1"></div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-green-400/20 to-blue-400/20 rounded-lg p-6 border border-white/20">
+                        <h3 class="text-lg font-semibold text-white mb-3">✨ Tu Copywriting Optimizado</h3>
+                        <div id="generatedCopy" class="text-white leading-relaxed"></div>
+                        
+                        <div class="mt-6 flex gap-3">
+                            <button 
+                                onclick="copyToClipboard()" 
+                                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center gap-2"
+                            >
+                                📋 Copiar
+                            </button>
+                            <button 
+                                onclick="generateNew()" 
+                                class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center gap-2"
+                            >
+                                🔄 Nueva Versión
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="placeholderContent" class="text-center py-12">
+                    <div class="text-6xl mb-4 animate-pulse-slow">🤖</div>
+                    <p class="text-white/60 text-lg">Completa el formulario para generar tu copywriting perfecto</p>
+                </div>
+
+                <div id="loadingContent" class="hidden text-center py-12">
+                    <div class="text-6xl mb-4 animate-spin">⚡</div>
+                    <p class="text-white text-lg">Generando tu mensaje perfecto...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const copywritingTemplates = {
+            email: {
+                professional: {
+                    sales: "Estimado/a [Cliente],\n\nNos complace presentarle {idea}. Esta solución ha demostrado {beneficio} para empresas como la suya.\n\n✅ Beneficios clave:\n• {beneficio1}\n• {beneficio2}\n• {beneficio3}\n\n¿Le gustaría programar una demostración?\n\nSaludos cordiales,\n[Su nombre]",
+                    leads: "Asunto: Descubra cómo {idea} puede transformar su negocio\n\nEstimado/a profesional,\n\n¿Sabía que {estadística}? Con {idea}, puede lograr resultados excepcionales.\n\nDescargue nuestro caso de estudio gratuito y descubra cómo implementar esta solución.\n\n[CTA: Descargar ahora]"
+                },
+                friendly: {
+                    sales: "¡Hola!\n\n¿Has escuchado sobre {idea}? Es increíble lo que puede hacer por ti 😊\n\nImagínate poder {beneficio} sin complicaciones. Eso es exactamente lo que ofrecemos.\n\n🎁 Oferta especial: {descuento}\n\n¡No te lo pierdas!\n\nUn abrazo,\n[Tu nombre]",
+                    awareness: "¡Hola amigo/a!\n\nQuería compartir contigo algo emocionante: {idea} 🌟\n\nEsto está cambiando la forma en que las personas {acción}. ¿Te gustaría saber más?\n\n¡Hablemos pronto!\n[Tu nombre]"
+                }
+            },
+            social: {
+                casual: {
+                    engagement: "🔥 ¿Listos para esto? {idea} está aquí y es INCREÍBLE\n\n✨ Lo que hace especial:\n{beneficios}\n\n¿Qué opinan? 👇 Comenten abajo\n\n#Innovation #GameChanger",
+                    awareness: "💡 Momento de reflexión: {idea}\n\n¿Alguna vez pensaste que {pregunta}?\n\nNosotros sí, y por eso creamos algo especial 🚀\n\n¿Quieres saber más? 👆 Link en bio"
+                },
+                professional: {
+                    leads: "🎯 NUEVO: {idea}\n\nPara profesionales que buscan {objetivo}:\n\n✅ {beneficio1}\n✅ {beneficio2}\n✅ {beneficio3}\n\nMás información en comentarios 👇\n\n#Business #Professional #Innovation"
+                }
+            },
+            whatsapp: {
+                friendly: {
+                    sales: "¡Hola! 👋\n\nTe escribo porque tengo algo perfecto para ti: {idea}\n\n🎯 ¿Por qué te va a encantar?\n• {beneficio1}\n• {beneficio2}\n\n¿Te interesa saber más? Solo responde SÍ y te cuento todo 😊",
+                    urgent: "🚨 ¡ÚLTIMO DÍA! 🚨\n\n{idea} con {descuento}\n\n⏰ Solo hasta medianoche\n\n¿Te interesa? Responde AHORA y te reservo tu lugar\n\n¡No te quedes sin el tuyo! 🔥"
+                }
+            }
+        };
+
+        const toneModifiers = {
+            professional: { emoji: "💼", style: "formal y respetuoso" },
+            friendly: { emoji: "😊", style: "cercano y cálido" },
+            urgent: { emoji: "⚡", style: "directo y apremiante" },
+            casual: { emoji: "😎", style: "relajado y natural" },
+            luxury: { emoji: "✨", style: "exclusivo y sofisticado" },
+            humorous: { emoji: "😄", style: "divertido y memorable" },
+            emotional: { emoji: "❤️", style: "emotivo y personal" },
+            authoritative: { emoji: "🎯", style: "experto y confiable" }
+        };
+
+        document.getElementById('copywritingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            generateCopywriting();
+        });
+
+        function generateCopywriting() {
+            const formData = {
+                baseIdea: document.getElementById('baseIdea').value,
+                medium: document.getElementById('medium').value,
+                audience: document.getElementById('audience').value,
+                tone: document.getElementById('tone').value,
+                objective: document.getElementById('objective').value,
+                length: document.getElementById('length').value,
+                context: document.getElementById('context').value,
+                problem: document.getElementById('problem').value
+            };
+
+            if (!formData.baseIdea) {
+                alert('Por favor, ingresa tu idea de campaña');
+                return;
+            }
+
+            showLoading();
+
+            setTimeout(() => {
+                const generatedCopy = createCopywriting(formData);
+                displayResult(formData, generatedCopy);
+            }, 2000);
+        }
+
+        function createCopywriting(data) {
+            const templates = {
+                short: generateShortCopy(data),
+                medium: generateMediumCopy(data),
+                long: generateLongCopy(data)
+            };
+
+            return templates[data.length] || templates.medium;
+        }
+
+        function generateShortCopy(data) {
+            const realEstateHooks = {
+                'tofu': [
+                    `🏠 ¿Comprando tu primera vivienda? Evita estos 5 errores costosos`,
+                    `💡 Guía gratuita: Todo lo que necesitas saber sobre crédito hipotecario`,
+                    `📍 Los mejores barrios para invertir en 2024 - Análisis completo`
+                ],
+                'mofu': [
+                    `✨ "Gracias a su asesoría, encontré mi hogar ideal en solo 3 semanas" - María G.`,
+                    `🎯 Más de 500 familias han encontrado su hogar perfecto con nosotros`,
+                    `🏆 El 95% de nuestros clientes recomiendan nuestro servicio`
+                ],
+                'bofu': [
+                    `🏠 ${data.baseIdea} - Tu hogar ideal te está esperando`,
+                    `⏰ Últimas unidades disponibles en ${data.context || 'la mejor zona'}`,
+                    `🎯 Agenda tu visita hoy y asegura tu futuro`
+                ]
+            };
+
+            const hooks = realEstateHooks[data.objective] || [
+                `🏠 ${data.baseIdea} - El hogar que siempre soñaste`,
+                `✨ Transforma tu búsqueda de vivienda en una experiencia exitosa`
+            ];
+
+            const ctas = getRealEstateCTA(data.objective, data.tone);
+            return `${hooks[Math.floor(Math.random() * hooks.length)]}\n\n${ctas}`;
+        }
+
+        function generateMediumCopy(data) {
+            const problemIntro = getProblemIntro(data.problem, data.audience);
+            const solution = `${data.baseIdea} ${data.context ? `en ${data.context}` : ''} es la solución que has estado buscando.`;
+            const benefits = generateRealEstateBenefits(data);
+            const cta = getRealEstateCTA(data.objective, data.tone);
+            const emotional = getEmotionalHook(data.audience, data.tone);
+
+            return `${problemIntro}\n\n${emotional}\n\n${solution}\n\n${benefits}\n\n${cta}`;
+        }
+
+        function generateLongCopy(data) {
+            const story = generateRealEstateStory(data);
+            const problem = getProblemIntro(data.problem, data.audience);
+            const solution = `Por eso desarrollamos ${data.baseIdea}${data.context ? ` en ${data.context}` : ''} - un servicio de asesoría inmobiliaria que transforma esta experiencia estresante en un proceso simple y exitoso.`;
+            const benefits = generateDetailedRealEstateBenefits(data);
+            const testimonial = getRealEstateTestimonial(data.audience);
+            const neuromarketing = getNeuromarketingMessage(data.audience, data.tone);
+            const cta = getRealEstateCTA(data.objective, data.tone);
+            const urgency = data.tone === 'urgent-scarcity' ? '\n\n⏰ Las mejores oportunidades no esperan. Actúa hoy y asegura tu futuro.' : '';
+
+            return `${story}\n\n${problem}\n\n${solution}\n\n${benefits}\n\n${testimonial}\n\n${neuromarketing}\n\n${cta}${urgency}`;
+        }
+
+        // Funciones especializadas para inmobiliaria
+        function getProblemIntro(problem, audience) {
+            const problems = {
+                'complex-process': `¿Te sientes abrumado por todos los trámites y documentos necesarios para ${audience === 'first-buyers' ? 'comprar tu primera vivienda' : 'adquirir una propiedad'}?`,
+                'lack-time': `¿No tienes tiempo para buscar, visitar y evaluar todas las opciones de vivienda disponibles?`,
+                'no-experience': `¿Es tu primera vez comprando y no sabes por dónde empezar o qué preguntas hacer?`,
+                'financing-issues': `¿Te preocupa no conseguir la financiación adecuada o pagar más de lo necesario?`,
+                'location-uncertainty': `¿No estás seguro de qué zona elegir o cuál será la mejor inversión a futuro?`,
+                'investment-risk': `¿Te preocupa tomar la decisión equivocada y perder tu dinero?`,
+                'legal-concerns': `¿Te inquietan los aspectos legales y quieres asegurarte de que todo esté en orden?`
+            };
+            return problems[problem] || `¿Buscas ${audience === 'investors' ? 'la inversión perfecta' : 'el hogar ideal'} pero no sabes cómo encontrarlo?`;
+        }
+
+        function generateRealEstateBenefits(data) {
+            const benefits = [
+                "🏠 Encuentra tu hogar ideal en tiempo récord",
+                "💰 Ahorra miles en negociación y trámites",
+                "🛡️ Seguridad jurídica garantizada",
+                "📋 Nos encargamos de todos los trámites"
+            ];
+            return benefits.slice(0, 3).join('\n');
+        }
+
+        function generateDetailedRealEstateBenefits(data) {
+            return `🎯 Lo que obtienes con nuestro servicio:\n\n• 🔍 Búsqueda personalizada según tus necesidades exactas\n• 💼 Asesoría financiera para optimizar tu inversión\n• 📋 Gestión completa de documentos y trámites legales\n• 🏠 Acompañamiento en visitas y negociación\n• 🛡️ Verificación legal completa de la propiedad\n• 📞 Soporte continuo hasta la entrega de llaves`;
+        }
+
+        function getRealEstateTestimonial(audience) {
+            const testimonials = {
+                'first-buyers': `💬 "Nunca pensé que comprar mi primera casa sería tan fácil. Me guiaron paso a paso y conseguí el apartamento perfecto en mi presupuesto." - Ana M., 28 años`,
+                'investors': `💬 "Gracias a su análisis de mercado, mi inversión se revalorizó 15% en el primer año. Excelente asesoría." - Carlos R., Inversionista`,
+                'families': `💬 "Encontramos el hogar perfecto para nuestra familia. Zona segura, cerca del colegio y dentro de nuestro presupuesto." - Familia González`,
+                'professionals': `💬 "Como ejecutivo, no tenía tiempo para buscar. Ellos se encargaron de todo y encontraron exactamente lo que necesitaba." - Dr. Martínez`
+            };
+            return testimonials[audience] || `💬 "El mejor servicio inmobiliario que he recibido. Profesionales, confiables y resultados garantizados." - Cliente satisfecho`;
+        }
+
+        function getNeuromarketingMessage(audience, tone) {
+            if (tone.includes('family') || audience === 'families') {
+                return `🏡 Imagina llegar cada día a un lugar donde tu familia está segura, donde tus hijos pueden crecer felices y donde cada rincón refleja tus sueños hechos realidad.`;
+            }
+            if (tone.includes('security') || audience === 'seniors') {
+                return `🛡️ La tranquilidad de saber que tu patrimonio está protegido, que tomaste la decisión correcta y que tu futuro está asegurado no tiene precio.`;
+            }
+            return `✨ Tu hogar no es solo una inversión, es el lugar donde construirás tus mejores recuerdos y donde tu futuro tomará forma.`;
+        }
+
+        function generateRealEstateStory(data) {
+            return `📖 Historia real: Hace 6 meses, María llevaba 8 meses buscando apartamento. Había visitado más de 30 propiedades, perdido 3 oportunidades por demoras en trámites y estaba a punto de rendirse.\n\nHoy, María tiene las llaves de su hogar ideal.`;
+        }
+
+        function getRealEstateCTA(objective, tone) {
+            const ctas = {
+                'tofu': {
+                    'educational': "📚 Descarga nuestra guía gratuita y evita errores costosos",
+                    'professional-empathetic': "💡 Solicita tu consulta gratuita y despeja todas tus dudas"
+                },
+                'mofu': {
+                    'trustworthy': "📞 Agenda una llamada y conoce cómo podemos ayudarte",
+                    'emotional-storytelling': "🤝 Conversemos sobre tu proyecto inmobiliario ideal"
+                },
+                'bofu': {
+                    'professional-empathetic': "🏠 Agenda tu visita personalizada hoy mismo",
+                    'urgent-scarcity': "⚡ ¡Reserva tu cita ahora! Cupos limitados esta semana"
+                },
+                'schedule-visit': "🏠 Agenda tu visita - Disponibilidad inmediata",
+                'schedule-consultation': "📞 Reserva tu asesoría gratuita de 30 minutos",
+                'lead-capture': "📋 Regístrate y recibe las mejores oportunidades primero",
+                'trust-building': "🤝 Conoce nuestro proceso y casos de éxito"
+            };
+
+            return ctas[objective]?.[tone] || ctas[objective] || "🚀 ¡Comienza tu búsqueda del hogar perfecto hoy!";
+        }
+
+        function getEmotionalHook(audience, tone) {
+            const hooks = {
+                'first-buyers': "🌟 Tu primer hogar es más que una compra, es el inicio de tu independencia y la materialización de tus sueños.",
+                'families': "👨‍👩‍👧‍👦 Un hogar donde tu familia crezca segura, donde cada habitación cuente una historia y donde el futuro se construya día a día.",
+                'investors': "💎 Una inversión inteligente no solo genera rentabilidad, sino que construye tu patrimonio y asegura tu libertad financiera.",
+                'professionals': "🎯 Tu tiempo es valioso. Mereces un servicio que entienda tus necesidades y te entregue resultados sin complicaciones."
+            };
+            return hooks[audience] || "✨ Encontrar el lugar perfecto donde construir tu futuro no debería ser una lucha, sino una experiencia emocionante.";
+        }
+
+        function getContextByAudience(audience) {
+            const contexts = {
+                'b2b': 'negocio',
+                'b2c': 'vida diaria',
+                'millennials': 'carrera profesional',
+                'genz': 'futuro',
+                'seniors': 'bienestar',
+                'professionals': 'trabajo',
+                'students': 'estudios',
+                'parents': 'familia'
+            };
+            return contexts[audience] || 'experiencia';
+        }
+
+        function getBenefitByObjective(objective) {
+            const benefits = {
+                'sales': 'aumentar tus ventas',
+                'leads': 'generar más clientes potenciales',
+                'awareness': 'hacer crecer tu marca',
+                'engagement': 'conectar con tu audiencia',
+                'retention': 'fidelizar clientes',
+                'traffic': 'atraer más visitantes',
+                'signup': 'conseguir más registros'
+            };
+            return benefits[objective] || 'alcanzar tus objetivos';
+        }
+
+        function getActionByAudience(audience) {
+            const actions = {
+                'b2b': 'las empresas operan',
+                'b2c': 'las personas compran',
+                'millennials': 'los profesionales trabajan',
+                'genz': 'la nueva generación se conecta',
+                'seniors': 'las personas experimentadas viven',
+                'professionals': 'los expertos trabajan',
+                'students': 'los estudiantes aprenden',
+                'parents': 'las familias se organizan'
+            };
+            return actions[audience] || 'las personas actúan';
+        }
+
+        function getProblemByAudience(audience) {
+            const problems = {
+                'b2b': 'gestionar un negocio puede ser complejo',
+                'b2c': 'encontrar soluciones confiables es difícil',
+                'millennials': 'equilibrar trabajo y vida personal es un desafío',
+                'genz': 'destacar en un mundo digital competitivo no es fácil',
+                'seniors': 'adaptarse a nuevas tecnologías puede ser intimidante',
+                'professionals': 'mantenerse actualizado requiere tiempo',
+                'students': 'optimizar el tiempo de estudio es crucial',
+                'parents': 'organizar la vida familiar es todo un reto'
+            };
+            return problems[audience] || 'encontrar la solución perfecta no siempre es fácil';
+        }
+
+        function getCallToAction(objective, tone) {
+            const ctas = {
+                sales: {
+                    professional: "Solicite una cotización personalizada hoy mismo.",
+                    friendly: "¡Haz tu pedido ahora y empieza a disfrutar los beneficios! 🛒",
+                    urgent: "🚨 ¡COMPRA AHORA! Oferta limitada - ¡Solo quedan pocas unidades!"
+                },
+                leads: {
+                    professional: "Descargue nuestro recurso gratuito y descubra más.",
+                    friendly: "¡Regístrate gratis y recibe contenido exclusivo! 📧",
+                    urgent: "⏰ ¡Últimas 24 horas! Regístrate antes de que termine la promoción"
+                },
+                awareness: {
+                    professional: "Conozca más sobre nuestra propuesta de valor.",
+                    friendly: "¡Síguenos para más contenido increíble! 👍",
+                    casual: "¿Qué te parece? ¡Cuéntanos en los comentarios! 💬"
+                }
+            };
+
+            return ctas[objective]?.[tone] || "¡Descubre más y únete a nosotros hoy mismo! 🚀";
+        }
+
+        function showLoading() {
+            document.getElementById('placeholderContent').classList.add('hidden');
+            document.getElementById('resultContainer').classList.add('hidden');
+            document.getElementById('loadingContent').classList.remove('hidden');
+        }
+
+        function displayResult(formData, generatedCopy) {
+            document.getElementById('loadingContent').classList.add('hidden');
+            document.getElementById('resultContainer').classList.remove('hidden');
+
+            // Mostrar resumen de configuración
+            const summaryHTML = `
+                <div class="grid grid-cols-2 gap-2 text-sm">
+                    <span>📱 Medio:</span> <span>${getMediumName(formData.medium)}</span>
+                    <span>👥 Audiencia:</span> <span>${getAudienceName(formData.audience)}</span>
+                    <span>🎭 Tono:</span> <span>${getToneName(formData.tone)}</span>
+                    <span>🎯 Objetivo:</span> <span>${getObjectiveName(formData.objective)}</span>
+                </div>
+            `;
+            document.getElementById('configSummary').innerHTML = summaryHTML;
+
+            // Mostrar copywriting generado
+            document.getElementById('generatedCopy').innerHTML = generatedCopy.replace(/\n/g, '<br>');
+        }
+
+        function getMediumName(medium) {
+            const names = {
+                'email': '📧 Email Marketing',
+                'social': '📱 Redes Sociales',
+                'whatsapp': '💬 WhatsApp',
+                'sms': '📲 SMS',
+                'web': '🌐 Página Web',
+                'ads': '🎯 Publicidad Digital',
+                'print': '📰 Material Impreso'
+            };
+            return names[medium] || medium;
+        }
+
+        function getAudienceName(audience) {
+            const names = {
+                'first-buyers': '🏠 Compradores Primerizos',
+                'investors': '💰 Inversionistas',
+                'families': '👨‍👩‍👧‍👦 Familias Jóvenes',
+                'professionals': '💼 Profesionales',
+                'seniors': '👴 Adultos Mayores',
+                'millennials': '🎯 Millennials (25-40)',
+                'couples': '💑 Parejas',
+                'relocating': '📦 Personas Reubicándose'
+            };
+            return names[audience] || audience;
+        }
+
+        function getToneName(tone) {
+            const names = {
+                'professional-empathetic': '💼 Profesional y Empático',
+                'trustworthy': '🤝 Confiable y Experto',
+                'emotional-storytelling': '❤️ Emocional con Historia',
+                'educational': '🎓 Educativo y Guía',
+                'luxury': '✨ Exclusivo/Premium',
+                'urgent-scarcity': '⚡ Urgente (Escasez)',
+                'family-focused': '👨‍👩‍👧‍👦 Enfocado en Familia',
+                'security-focused': '🛡️ Enfocado en Seguridad'
+            };
+            return names[tone] || tone;
+        }
+
+        function getObjectiveName(objective) {
+            const names = {
+                'tofu': '🌟 TOFU - Crear Conciencia (Educación)',
+                'mofu': '🤔 MOFU - Consideración (Testimonios)',
+                'bofu': '🎯 BOFU - Decisión (Cierre de Venta)',
+                'schedule-visit': '🏠 Agendar Visita',
+                'schedule-consultation': '📞 Agendar Asesoría',
+                'lead-capture': '📈 Captar Leads Calificados',
+                'trust-building': '🤝 Construir Confianza'
+            };
+            return names[objective] || objective;
+        }
+
+        function copyToClipboard() {
+            const copyText = document.getElementById('generatedCopy').innerText;
+            navigator.clipboard.writeText(copyText).then(() => {
+                alert('¡Copywriting copiado al portapapeles! 📋');
+            });
+        }
+
+        function generateNew() {
+            const form = document.getElementById('copywritingForm');
+            if (form.checkValidity()) {
+                generateCopywriting();
+            } else {
+                alert('Por favor, completa todos los campos requeridos');
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97f1a87290af31f2',t:'MTc1Nzg3MTUwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
